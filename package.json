@@ -1,0 +1,88 @@
+{
+  "name": "dsh-local-model-switch-all",
+  "version": "0.1.0",
+  "description": "Pick one model in the dsh-go native panel and make every conversation use it: sets the default model, optionally switches archived chats and all running chats, with thinking-level selection.",
+  "type": "module",
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "scripts/make-index.mjs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/index.test.mjs",
+    "index": "node scripts/make-index.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ningqi24/dsh-local-model-switch-all.git"
+  },
+  "homepage": "https://github.com/ningqi24/dsh-local-model-switch-all#readme",
+  "bugs": {
+    "url": "https://github.com/ningqi24/dsh-local-model-switch-all/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "model-switch",
+    "unified-model",
+    "dsh-go"
+  ],
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "统一模型",
+      "en": "Unified model"
+    },
+    "icon": "model",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "open-unified",
+          "label": {
+            "zh": "统一模型",
+            "en": "One model"
+          },
+          "icon": "model",
+          "effect": {
+            "type": "open",
+            "page": "panel:unified"
+          }
+        }
+      ],
+      "panels": [
+        {
+          "id": "unified",
+          "title": {
+            "zh": "统一模型",
+            "en": "Unified model"
+          },
+          "icon": "model",
+          "placement": [
+            "session.tab",
+            "features",
+            "chat.panel"
+          ],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# id: any unique id; name: must equal "name" in package.json.
+- insert:
+    - id: dsh-local-model-switch-all
+      name: dsh-local-model-switch-all
