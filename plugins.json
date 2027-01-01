@@ -22,12 +22,12 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1798720048,
+          "version": "0.1.1",
+          "publishTimestamp": 1798803456,
           "source": {
             "type": "git",
             "url": "https://github.com/ningqi24/dsh-local-model-switch-all",
-            "commit": "9a38627cc479fe7429e02697ad36d8210a14fdc2"
+            "commit": "9f42d962cafb0bc490edd2c14aba965f8dd181ce"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
