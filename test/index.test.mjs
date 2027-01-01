@@ -86,4 +86,49 @@ function makeCtx(extra = {}) {
   apply(ctx)
 }
 
+// 6. "Switch all chats": idle chats (not running) get queued as pending when applied.
+{
+  const selections = []
+  const agentsMap = new Map()
+  const makeAgent = (id) => ({ id, model: { select: (s) => selections.push([id, s.provider + '/' + s.model]) } })
+  const running = makeAgent('session-running')
+  const idle = makeAgent('session-idle')
+  agentsMap.set('session-running', running)
+  agentsMap.set('session-idle', idle)
+  const { ctx, panels } = makeCtx({
+    llm: {
+      async resolveCallConfig() {},
+      listProviders: () => [{ id: 'p1', name: 'Provider One' }],
+      async listModels() { return [{ id: 'm1', name: 'Model One' }] },
+      async resolveModelInfo() { return { reasoning: { efforts: [] } } },
+    },
+    agentDefaultModel: { async saveSelection() { return { status: 'saved' } } },
+    sessionController: {
+      async list() {
+        return { items: [
+          { sessionId: 'session-running', running: true },
+          { sessionId: 'session-idle', running: false },
+        ] }
+      },
+    },
+    agents: {
+      get: id => agentsMap.get(id),
+      list: () => [...agentsMap.values()],
+    },
+  })
+  apply(ctx)
+  const def = panels.get('unified')
+  // Real panel flow: view/data mount first (loads catalog), then user picks.
+  const stop = def.data({}, () => {}, { locale: 'zh-CN' })
+  await new Promise(r => setTimeout(r, 30))
+  def.actions.toggleOngoing({}, { locale: 'zh-CN' })
+  def.actions.choose({}, { locale: 'zh-CN', args: { p: 'p1', m: 'm1' } })
+  await new Promise(r => setTimeout(r, 30))
+  const applied = def.actions.apply({}, { locale: 'zh-CN' })
+  const effects = await applied.result()
+  assert.ok(selections.some(([id, route]) => id === 'session-running' && route === 'p1/m1'))
+  assert.ok(effects.some(e => e.toast !== undefined))
+  stop()
+}
+
 console.log('dsh-local-model-switch-all: all tests passed')

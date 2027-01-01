@@ -1,6 +1,6 @@
 {
   "name": "dsh-local-model-switch-all",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Pick one model in the dsh-go native panel and make every conversation use it: sets the default model, optionally switches archived chats and all running chats, with thinking-level selection.",
   "type": "module",
   "exports": {
